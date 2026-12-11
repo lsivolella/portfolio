@@ -1,7 +1,7 @@
 import type { IconType } from 'react-icons';
 import { FaGithub, FaGlobe, FaSteam } from 'react-icons/fa6';
 
-import Tag from '@/components/ui/Tag';
+import TechnologyTag from '@/components/ui/TechnologyTag';
 import { useLanguage } from '@/i18n/useLanguage';
 import { getProjectLinks } from '@/lib/getProjectLinks';
 import type { Project, ProjectLinkType } from '@/types/projects';
@@ -67,7 +67,7 @@ function ProjectCard({ project }: ProjectCardProps) {
                 <ul className="mt-4 flex flex-wrap gap-2">
                     {project.technologies.map((technology) => (
                         <li key={technology}>
-                            <Tag>{technology}</Tag>
+                            <TechnologyTag name={technology} />
                         </li>
                     ))}
                 </ul>
