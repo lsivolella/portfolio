@@ -1,6 +1,7 @@
 import littleSimWorld from '@/assets/images/projects/little-sim-world.jpg';
 import portfolioHome from '@/assets/images/projects/portfolio-home.jpg';
 import poupaaiHome from '@/assets/images/projects/poupaai-home.png';
+import doappHome from '@/assets/images/projects/doapp-home.png';
 import servifyLogo from '@/assets/images/projects/servify-logo.jpeg';
 import type { Project } from '@/types/projects';
 
@@ -92,5 +93,30 @@ export const projects: Project[] = [
             },
         ],
         media: servifyLogo,
+    },
+    {
+        id: 'doapp',
+        kind: 'personal',
+        name: 'Doapp',
+        description: {
+            en: 'A web platform that connects people who want to donate clothes, furniture and household items with families and institutions in need, with donation listings with photos, help requests by urgency, automatic matching, reservations tracked up to a QR code delivery confirmation, real-time chat and push notifications. Aligned with UN SDG 11 and built by a team of six during the semester. I set up the front-end foundation (React, Vite, Tailwind, theming, routing and the app header), built the donation flow end to end, from the API, photo storage and expiration job to the multi-step registration wizard with a map, editing, cancelling and the My donations page, implemented the reservation flow with atomic confirmation, created shared UI components, fixed deployment issues and wrote the usability test report.',
+            pt: 'Plataforma web que conecta quem quer doar roupas, móveis e utensílios com famílias e instituições que precisam, com cadastro de doações com fotos, pedidos de ajuda por urgência, combinação automática, reservas acompanhadas até a confirmação da entrega por QR code, bate-papo em tempo real e notificações push. Alinhada ao ODS 11 e desenvolvida por uma equipe de seis pessoas ao longo do semestre. Montei a base do front-end (React, Vite, Tailwind, temas, rotas e cabeçalho), construí o fluxo de doação de ponta a ponta, da API, do armazenamento de fotos e da expiração automática ao assistente de cadastro em etapas com mapa, à edição, ao cancelamento e à tela Minhas doações, implementei a reserva com confirmação atômica, criei componentes de interface compartilhados, corrigi problemas do deploy e escrevi o relatório do teste de usabilidade.',
+        },
+        technologies: [
+            'React',
+            'TypeScript',
+            'Vite',
+            'Tailwind CSS',
+            'Java',
+            'Spring Boot',
+            'MongoDB',
+            'WebSocket',
+            'Docker',
+            'Render',
+        ],
+        period: { start: '2026-08', end: '2026-12' },
+        repositoryUrl: 'https://github.com/lsivolella/Doapp',
+        links: [{ type: 'website', href: 'https://doapp.onrender.com' }],
+        media: doappHome,
     },
 ];
