@@ -11,6 +11,11 @@ export const profile: Profile = {
         en: 'Software Engineer',
         pt: 'Engenheiro de Software',
     },
+    typedRoles: [
+        { en: 'Software Engineer', pt: 'Engenheiro de Software' },
+        { en: 'Full-Stack Developer', pt: 'Desenvolvedor Full-Stack' },
+        { en: 'Game Developer', pt: 'Desenvolvedor de Jogos' },
+    ],
     location: {
         en: 'Belo Horizonte, Brazil',
         pt: 'Belo Horizonte, Brasil',

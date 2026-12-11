@@ -2,6 +2,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 
 import Footer from './Footer';
 import Header from './Header';
+import SmoothScroll from './SmoothScroll';
 
 /**
  * Site frame. The active page renders through <Outlet /> and fades in on
@@ -12,6 +13,7 @@ function Layout() {
 
     return (
         <div className="flex min-h-screen flex-col">
+            <SmoothScroll />
             <Header />
             <main
                 key={pathname}

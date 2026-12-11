@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 
 import { useCooldown } from '@/hooks/useCooldown';
 import { useLanguage } from '@/i18n/useLanguage';
+import { celebrate } from '@/lib/celebrate';
 import { sendContactMessage } from '@/services/sendContactMessage';
 import type { ContactFormValues } from '@/types/contact';
 
@@ -111,6 +112,8 @@ function ContactForm() {
             startCooldown();
             reset();
             setStatus('success');
+            // Purely decorative: a failure to load the confetti must not look like a failed send.
+            celebrate().catch(() => {});
         } catch {
             setStatus('error');
         }
