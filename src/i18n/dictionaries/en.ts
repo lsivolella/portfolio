@@ -66,7 +66,7 @@ export const en = {
     },
     projects: {
         title: 'Projects',
-        intro: 'A timeline of what I have built, from the oldest to the most recent.',
+        intro: 'A timeline of what I have built, from the most recent to the oldest.',
         kind: {
             personal: 'Personal project',
             professional: 'Professional project',

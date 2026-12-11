@@ -29,7 +29,7 @@ interface ProjectBase {
     description: TranslatedText;
     /** Technologies used, written as they are normally spelled. */
     technologies: string[];
-    /** When the work started and ended. */
+    /** When the work started and ended. Used to sort; not displayed. */
     period: TimePeriod;
     /** Screenshot or GIF of the project running. Optional until available. */
     media?: string;

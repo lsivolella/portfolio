@@ -4,7 +4,6 @@ import { FaGithub, FaGlobe, FaSteam } from 'react-icons/fa6';
 import Tag from '@/components/ui/Tag';
 import { useLanguage } from '@/i18n/useLanguage';
 import { getProjectLinks } from '@/lib/getProjectLinks';
-import { formatPeriod } from '@/lib/period';
 import type { Project, ProjectLinkType } from '@/types/projects';
 
 /**
@@ -58,11 +57,7 @@ function ProjectCard({ project }: ProjectCardProps) {
             )}
 
             <div className="flex flex-col">
-                <p className="font-label uppercase tracking-wide text-accent">
-                    {formatPeriod(project.period, language, text.time.present)}
-                </p>
-
-                <h3 className="mt-1 font-display text-2xl">{project.name}</h3>
+                <h3 className="font-display text-2xl">{project.name}</h3>
 
                 <p className="font-label uppercase tracking-wide text-muted">
                     {text.projects.kind[project.kind]}
