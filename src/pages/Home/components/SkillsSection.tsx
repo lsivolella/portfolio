@@ -1,4 +1,4 @@
-import Tag from '@/components/ui/Tag';
+import TechnologyTag from '@/components/ui/TechnologyTag';
 import { skillGroups } from '@/data/skills';
 import { useLanguage } from '@/i18n/useLanguage';
 
@@ -26,9 +26,7 @@ function SkillsSection() {
                             <li
                                 key={skill.name}
                             >
-                                <Tag>
-                                    {skill.name}
-                                </Tag>
+                                <TechnologyTag name={skill.name} />
                                 {skill.years !== undefined && (
                                     <span className="ml-2 text-muted">
                                         {yearsFormat.format(skill.years)}

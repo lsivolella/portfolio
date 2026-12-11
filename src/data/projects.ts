@@ -7,7 +7,8 @@ import type { Project } from '@/types/projects';
 
 /**
  * Projects shown on the timeline. Order here does not matter: the page sorts
- * by start date, oldest first.
+ * by start date, most recent first. The period is used only for sorting and
+ * is not displayed.
  */
 export const projects: Project[] = [
     {

@@ -67,7 +67,7 @@ export const pt: Dictionary = {
     },
     projects: {
         title: 'Projetos',
-        intro: 'Uma linha do tempo do que construí, do mais antigo ao mais recente.',
+        intro: 'Uma linha do tempo do que construí, do mais recente ao mais antigo.',
         kind: {
             personal: 'Projeto pessoal',
             professional: 'Projeto profissional',
