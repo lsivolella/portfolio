@@ -1,19 +1,23 @@
-import type { IconType } from 'react-icons';
-import { FaEnvelope, FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa6';
+import Github from '~icons/devicon/github';
+import Gmail from '~icons/logos/google-gmail';
+import Linkedin from '~icons/logos/linkedin-icon';
+import Whatsapp from '~icons/logos/whatsapp-icon';
 
 import { contactChannels } from '@/data/contact';
+import type { TechnologyLogo } from '@/data/technologyLogos';
 import { useLanguage } from '@/i18n/useLanguage';
 import type { ContactChannelId } from '@/types/contact';
 
 /**
- * Icon for each contact channel. Typed against ContactChannelId, so a new
- * channel must add an entry.
+ * Official logo, in its original colors, for each contact channel. GitHub's
+ * logo is single-color, so it takes the text color and works in both themes.
+ * Typed against ContactChannelId, so a new channel must add an entry.
  */
-const channelIcons: Record<ContactChannelId, IconType> = {
-    email: FaEnvelope,
-    whatsapp: FaWhatsapp,
-    linkedin: FaLinkedin,
-    github: FaGithub,
+const channelLogos: Record<ContactChannelId, TechnologyLogo> = {
+    email: { icon: Gmail },
+    whatsapp: { icon: Whatsapp },
+    linkedin: { icon: Linkedin },
+    github: { icon: Github, monochrome: true },
 };
 
 /**
@@ -25,7 +29,7 @@ function ContactLinks() {
     return (
         <ul className="flex flex-wrap gap-4">
             {contactChannels.map((channel) => {
-                const Icon = channelIcons[channel.id];
+                const logo = channelLogos[channel.id];
                 const label = text.contact.channels[channel.id];
 
                 return (
@@ -36,9 +40,12 @@ function ContactLinks() {
                             rel="noopener noreferrer"
                             aria-label={label}
                             title={label}
-                            className="flex size-12 items-center justify-center border border-border bg-surface text-foreground hover:bg-accent hover:text-accent-foreground"
+                            className="flex size-12 items-center justify-center border border-border bg-surface text-foreground transition-colors hover:border-accent"
                         >
-                            <Icon size={22} aria-hidden="true" />
+                            <logo.icon
+                                aria-hidden="true"
+                                className={`size-[22px] ${logo.monochrome ? '[&_*]:fill-current' : ''}`}
+                            />
                         </a>
                     </li>
                 );

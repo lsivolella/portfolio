@@ -114,7 +114,9 @@ function ContactForm() {
             setStatus('success');
             // Purely decorative: a failure to load the confetti must not look like a failed send.
             celebrate().catch(() => {});
-        } catch {
+        } catch (error) {
+            // Kept in the console so a failed send can be diagnosed; the visitor sees the generic message.
+            console.error('Contact message could not be sent:', error);
             setStatus('error');
         }
     }
