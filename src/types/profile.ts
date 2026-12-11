@@ -10,6 +10,11 @@ export interface Profile {
     picture: string;
     /** Professional title. */
     role: TranslatedText;
+    /**
+     * Titles typed one after another in the hero, starting with `role`.
+     * Screen readers and reduced-motion visitors get `role` only.
+     */
+    typedRoles: TranslatedText[];
     /** City and country where the person is based. */
     location: TranslatedText;
     /** Short professional summary used in the hero. */

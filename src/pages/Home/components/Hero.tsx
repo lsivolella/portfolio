@@ -1,6 +1,8 @@
 import { profile } from '@/data/profile';
 import { useLanguage } from '@/i18n/useLanguage';
 
+import TypedRole from './TypedRole';
+
 /**
  * Top block of the Home page: portrait, name, role, location and summary.
  */
@@ -22,12 +24,18 @@ function Hero() {
                 >
                     {profile.name}
                 </h1>
+                {/** The role is typed on its own line, so its changing width moves nothing else. */}
                 <p
-                    className="mt-2 animate-fade-up font-label uppercase tracking-wide text-accent motion-reduce:animate-none"
+                    className="mt-2 min-h-[1lh] animate-fade-up font-label uppercase tracking-wide text-accent motion-reduce:animate-none"
                     style={{ animationDelay: '200ms' }}
                 >
-                    {profile.role[language]}
-                    <span className="text-muted"> / {profile.location[language]}</span>
+                    <TypedRole />
+                </p>
+                <p
+                    className="animate-fade-up font-label uppercase tracking-wide text-muted motion-reduce:animate-none"
+                    style={{ animationDelay: '250ms' }}
+                >
+                    {profile.location[language]}
                 </p>
                 <p
                     className="mt-4 max-w-prose animate-fade-up text-lg motion-reduce:animate-none"
